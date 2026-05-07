@@ -1,9 +1,9 @@
-## ЗАПУСК
+# ЗАПУСК
 ДЛЯ НАЧАЛА ПРОПИШИТЕ go mod tidy
 Находясь в GoBack4Lib выполнить go run cmd/api/main.go
 
-## КОМАНДЫ
-# Книги:
+# КОМАНДЫ
+## Книги:
 POST /books — добавить новую книгу (доступно библиотекарю).
 curl -X POST http://localhost:8080/books -H "Authorization: Bearer ВАШ_ТОКЕН" -d "{\"title\": \"1984\", \"author\": \"George Orwell\", \"isbn\": \"123456789\", \"year\": 1949}"
 
@@ -19,21 +19,21 @@ curl -X GET "http://localhost:8080/books/ID_КНИГИ" -H "Authorization: Beare
 PUT /books/{id} — обновить данные книги.
 curl -X PUT http://localhost:8080/books/ID_BOOK -H "Authorization: Bearer ВАШ_ТОКЕН" -d "{\"title\":\"New Title\",\"author\":\"New Author\",\"isbn\":\"000-000\",\"year\":2024}"
 
-# Читатели:
+## Читатели:
 POST /users — зарегистрировать читателя (ВРЕМЕННО кто угодно может делать учетки):
 curl -X POST http://localhost:8080/users -d "{\"name\":\"Ivan Ivanov\",\"email\":\"ivan@example.com\"}"
 
 GET /users/{id}/books — получить список книг, которые сейчас на руках у читателя.
 curl -X GET http://localhost:8080/users/ID_USER/books -H "Authorization: Bearer ВАШ_ТОКЕН"
 
-# Операции выдачи/возврата (самая сложная часть (это правда было очень сложно)):
+## Операции выдачи/возврата (самая сложная часть (это правда было очень сложно)):
 POST /issues — выдать книгу читателю (проверить, что книга есть в наличии, установить IssueDate и DueDate = +14 дней). Меняет статус книги на Issued.
 curl -X POST http://localhost:8080/issues -d "{\"book_id\":\"ID_BOOK\",\"user_id\":\"ID_USER\"}" -H "Authorization: Bearer ВАШ_ТОКЕН"
 
 POST /returns — вернуть книгу (заполнить ReturnDate). Меняет статус книги на Available.
 curl -X POST http://localhost:8080/returns -d "{\"book_id\":\"ID_BOOK\",\"user_id\":\"ID_USER\"}" -H "Authorization: Bearer ВАШ_ТОКЕН"
 
-## ВХОД
+# ВХОД
 Вход реализован через почту. Любой пользователь, в чьей почте есть admin является библиотекарем (пароля пока нет)
 
 Получить токен:
